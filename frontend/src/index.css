@@ -1,0 +1,199 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel+Decorative:wght@400;700&family=Orbitron:wght@400;600;800&family=Space+Mono:wght@400;700&family=Libre+Baskerville:ital,wght@0,400;1,400&display=swap');
+
+/* Fallback for System Font from Questism */
+@font-face {
+  font-family: 'Friend or Foe Tall BB';
+  src: url('/fonts/Friend-or-Foe-Tall-BB.woff2') format('woff2'),
+       url('/fonts/Friend-or-Foe-Tall-BB.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #0a0a0a;
+  --bg-secondary: #111111;
+  --bg-card: #151515;
+  --bg-elevated: #1c1c1c;
+
+  /* Active theme: GREEN (default) */
+  --accent: #4ade80;
+  --accent-dim: #16a34a;
+  --accent-glow: rgba(74, 222, 128, 0.12);
+  --accent-border: rgba(74, 222, 128, 0.25);
+
+  --text-primary: #efefef;
+  --text-secondary: #888888;
+  --text-muted: #444444;
+
+  --border-base: rgba(255, 255, 255, 0.05);
+  --border-accent: var(--accent-border);
+
+  --font-display: 'Friend or Foe Tall BB', 'Bebas Neue', 'Cinzel Decorative', serif;
+  --font-hud: 'Friend or Foe Tall BB', 'Bebas Neue', 'Orbitron', monospace;
+  --font-body: 'Space Mono', monospace;
+  --font-lore: 'Libre Baskerville', serif;
+}
+
+[data-theme="red"] {
+  --accent: #ef4444;
+  --accent-dim: #991b1b;
+  --accent-glow: rgba(239, 68, 68, 0.12);
+  --accent-border: rgba(239, 68, 68, 0.25);
+}
+
+[data-theme="blue"] {
+  --accent: #60a5fa;
+  --accent-dim: #1e40af;
+  --accent-glow: rgba(96, 165, 250, 0.12);
+  --accent-border: rgba(96, 165, 250, 0.25);
+}
+
+[data-theme="pink"] {
+  --accent: #f472b6;
+  --accent-dim: #9d174d;
+  --accent-glow: rgba(244, 114, 182, 0.12);
+  --accent-border: rgba(244, 114, 182, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  /* Make sure lenis smooth scroll works properly */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Use a micro-dot hardware cursor for pixel-perfect precision while maintaining HUD aesthetic */
+@media (hover: hover) and (pointer: fine) {
+  body {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3E%3Ccircle cx='4' cy='4' r='1' fill='white' opacity='0.5'/%3E%3C/svg%3E") 4 4, auto;
+  }
+}
+
+/* Scanline texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.03) 2px,
+      rgba(0, 0, 0, 0.03) 4px);
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Glow card base */
+.glow-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-base);
+  border-radius: 8px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  backdrop-filter: blur(10px);
+}
+
+.glow-card:hover {
+  border-color: var(--accent-border);
+  box-shadow: 0 0 20px var(--accent-glow), inset 0 0 20px var(--accent-glow);
+}
+
+/* Base custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bg-elevated);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-dim);
+}
+
+/* Custom Checkbox */
+.custom-checkbox {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border-base);
+  border-radius: 4px;
+  background: var(--bg-secondary);
+  position: relative;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.custom-checkbox:checked {
+  background: var(--accent-glow);
+  border-color: var(--accent);
+  box-shadow: 0 0 10px var(--accent-glow);
+}
+
+.custom-checkbox:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--accent);
+  font-size: 14px;
+}
+
+/* Level up pulse */
+@keyframes levelUpPulse {
+
+  0%,
+  100% {
+    box-shadow: 0 0 10px var(--accent-glow);
+  }
+
+  50% {
+    box-shadow: 0 0 40px var(--accent), 0 0 80px var(--accent-glow);
+  }
+}
+
+.animate-level-up {
+  animation: levelUpPulse 2s infinite;
+}
+
+/* Custom Scrollbar Utility */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--accent-border);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent-glow);
+}
